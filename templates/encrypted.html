@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Terenkripsi - XOR Cipher</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1>DATA TERENKRIPSI</h1>
+            <p>Data dengan Enkripsi XOR Stream Cipher</p>
+        </header>
+
+        <!-- Action Buttons -->
+        <div class="action-bar">
+            <a href="{{ url_for('index') }}" class="btn btn-primary">Kembali ke Halaman Utama</a>
+        </div>
+
+        <!-- Info Box -->
+        <div class="info-box">
+            <strong>Informasi:</strong> Data di bawah ini adalah data yang tersimpan di database dalam bentuk terenkripsi menggunakan XOR Stream Cipher.
+        </div>
+
+        <!-- Data Table -->
+        <div class="table-container">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th style="width: 50px;">ID</th>
+                        <th>NIM (Encrypted)</th>
+                        <th>Nama (Encrypted)</th>
+                        <th>Jurusan (Encrypted)</th>
+                        <th>Email (Encrypted)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% if encrypted_data %}
+                        {% for row in encrypted_data %}
+                        <tr>
+                            <td>{{ row.id }}</td>
+                            <td class="encrypted-text">{{ row.nim }}</td>
+                            <td class="encrypted-text">{{ row.nama }}</td>
+                            <td class="encrypted-text">{{ row.jurusan }}</td>
+                            <td class="encrypted-text">{{ row.email }}</td>
+                        </tr>
+                        {% endfor %}
+                    {% else %}
+                        <tr>
+                            <td colspan="5" class="no-data">Tidak ada data</td>
+                        </tr>
+                    {% endif %}
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Footer with Watermark -->
+        <footer class="footer">
+            <p>TUGAS CRYPTOGRAPHY - RIDWAN MUBAROK</p>
+        </footer>
+    </div>
+</body>
+</html>
