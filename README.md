@@ -116,28 +116,28 @@ Setelah menjalankan `python app.py`, buka browser dan akses `http://localhost:50
    - Tombol edit dan hapus pada setiap baris data
 
 2. **Tambah Data Mahasiswa**
-   - Klik tombol "➕ Tambah Mahasiswa"
+   - Klik tombol "Tambah Mahasiswa"
    - Isi form yang muncul (NIM, Nama, Jurusan, Email)
-   - Klik "💾 Simpan"
+   - Klik "Simpan"
 
 3. **Edit Data Mahasiswa**
-   - Klik tombol "✏️" pada data yang ingin diedit
+   - Klik tombol "Edit" pada data yang ingin diedit
    - Form akan muncul dengan data yang sudah terisi
    - Ubah data yang diperlukan
-   - Klik "💾 Update"
+   - Klik "Update"
 
 4. **Hapus Data Mahasiswa**
-   - Klik tombol "🗑️" pada data yang ingin dihapus
+   - Klik tombol "Hapus" pada data yang ingin dihapus
    - Konfirmasi penghapusan
    - Data akan terhapus
 
 5. **Cari Mahasiswa**
    - Masukkan NIM di search bar
-   - Klik "🔍 Cari"
+   - Klik "Cari"
    - Data yang cocok akan ditampilkan
 
 6. **Lihat Data Terenkripsi**
-   - Klik tombol "🔒 Lihat Data Terenkripsi"
+   - Klik tombol "Lihat Data Terenkripsi"
    - Akan menampilkan data mentah dari database (terenkripsi)
 
 ## Penjelasan Kriptografi XOR Stream Cipher
@@ -173,15 +173,6 @@ Key: "kunci_rahasia_xor_stream_12345"
 
 Result (Hex): "4e0e0e045c4a0615480e080e"
 ```
-
-### Keamanan
-
-- **Kekuatan**: Sederhana dan cepat
-- **Kelemahan**: Tidak cocok untuk data sangat sensitif (gunakan AES untuk production)
-- **Best Practice**: Kunci harus:
-  - Panjang dan random
-  - Disimpan dengan aman (environment variable)
-  - Tidak di-hardcode di production
 
 ## File-file Penting
 
@@ -276,43 +267,6 @@ Solusi: Ubah port di `app.py` (baris terakhir):
 ```python
 app.run(debug=True, host='0.0.0.0', port=5001)  # Ganti ke port lain
 ```
-
-## Catatan Keamanan
-
-1. **Kunci Enkripsi**: Jangan hardcode kunci di production. Gunakan environment variable atau key management system.
-
-2. **XOR Stream Cipher**: Algoritma ini cocok untuk pembelajaran. Untuk aplikasi production, gunakan algoritma yang lebih kuat seperti AES-256.
-
-3. **Database Password**: Jangan commit file `config.py` dengan password asli ke repository public.
-
-4. **SQL Injection**: Aplikasi ini sudah menggunakan parameterized queries untuk mencegah SQL injection.
-
-5. **Secret Key Flask**: Ubah `app.secret_key` di `app.py` dengan kunci yang lebih aman untuk production.
-
-## Fitur UI
-
-- ✅ Design simple, compact & modern
-- ✅ Gradient purple yang elegan
-- ✅ Modal popup untuk form (tidak perlu refresh page)
-- ✅ Responsive untuk mobile & desktop
-- ✅ **Watermark "TUGAS CRYPTOGRAPHY - RIDWAN MUBAROK" di footer**
-- ✅ Search bar untuk cari mahasiswa
-- ✅ Tombol aksi dengan icon emoji
-- ✅ Flash messages untuk notifikasi
-- ✅ Animasi smooth pada modal & alert
-
-## Pengembangan Lebih Lanjut
-
-- [ ] Tambah autentikasi user
-- [ ] Implementasi algoritma enkripsi lebih kuat (AES)
-- [ ] Export data ke CSV/PDF
-- [ ] Logging aktivitas user
-- [ ] Unit testing
-- [ ] Pagination untuk data banyak
-
-## Lisensi
-
-Project ini dibuat untuk tujuan pembelajaran kriptografi dan pengembangan aplikasi database.
 
 ## Author
 
