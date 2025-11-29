@@ -275,5 +275,3 @@ NAMA : Ridwan Mubarok
 NIM  : 230401010053
 
 ---
-
-**Selamat mencoba!**
